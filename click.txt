@@ -1,0 +1,29 @@
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class Blanco : NombreMarloz
+{
+    GameObject objetoBlanco;
+    public AudioClip impactSound;
+
+    void Start()
+    {
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Destroy(gameObject, 5f);
+    }
+
+    // Mensaje de Unity o referencias
+    void OnMouseDown()
+    {
+        if (impactSound != null)
+        {
+            AudioSource.PlayClipAtPoint(impactSound, transform.position);
+        }
+
+        Destroy(gameObject);
+    }
+}
